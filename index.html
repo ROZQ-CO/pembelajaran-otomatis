@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pembagian Jam Mengajar SD — 18 Rombel</title>
+  <title>Pembagian Jam Mengajar SD (18 Rombel)</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            brand: {
+            emeraldbrand: {
               50: '#ecfdf5',
               100: '#d1fae5',
               200: '#a7f3d0',
@@ -28,13 +28,13 @@
               800: '#065f46',
               900: '#064e3b'
             },
-            gold: {
+            amberbrand: {
               50: '#fffbeb',
               100: '#fef3c7',
               200: '#fde68a',
+              400: '#fbbf24',
               500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309'
+              600: '#d97706'
             }
           }
         }
@@ -53,85 +53,79 @@
       font-family: 'Inter', sans-serif;
       background-color: #f8fafc;
     }
+    .tab-btn {
+      position: relative;
+      transition: all 0.15s ease;
+    }
     .tab-btn.active {
-      color: #065f46;
-      border-bottom-color: #047857;
+      color: #047857;
       background-color: #ecfdf5;
+      border-bottom: 2px solid #047857;
     }
     .tab-btn:not(.active) {
       color: #64748b;
-      border-bottom-color: transparent;
+      border-bottom: 2px solid transparent;
     }
     .tab-btn:not(.active):hover {
-      color: #047857;
+      color: #065f46;
       background-color: #f8fafc;
     }
-    @keyframes slideInToast {
-      from { opacity: 0; transform: translateY(16px); }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .toast-anim {
-      animation: slideInToast 0.25s ease-out forwards;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      animation: fadeSlideUp 0.2s ease-out forwards;
     }
   </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- HEADER & AKSI UTAMA -->
-  <header class="bg-gradient-to-r from-brand-800 via-brand-700 to-brand-800 text-white shadow-lg border-b-4 border-gold-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+  <!-- HEADER ATAS -->
+  <header class="bg-gradient-to-r from-[#065f46] via-[#047857] to-[#065f46] text-white shadow-md border-b-4 border-[#f59e0b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/25 shadow-inner shrink-0">
-            <i data-lucide="graduation-cap" class="w-7 h-7 text-gold-200"></i>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-[#fbbf24]"></i>
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
-              Pembagian Jam Mengajar SD
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-snug">
+              Pembagian Jam Mengajar SD (18 Rombel)
             </h1>
-            <p class="text-xs sm:text-sm text-brand-100 mt-0.5">
-              18 Rombel (1A–6C) • Otomatisasi Wali Kelas &amp; Guru Kelas • Simpan Otomatis
+            <p class="text-xs text-emerald-100/90 mt-0.5">
+              Kelas 1A–6C • Otomatisasi Wali Kelas &amp; Guru Kelas • Simpan Otomatis (localStorage)
             </p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <label for="excel-upload" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-md transition">
+          <button id="btn-template" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/25 transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Download Template</span>
+          </button>
+
+          <label for="excel-upload" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 text-xs font-bold shadow-sm transition">
             <i data-lucide="upload" class="w-4 h-4"></i>
             <span>Upload Excel</span>
           </label>
           <input id="excel-upload" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
 
-          <button id="btn-template" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold border border-white/25 transition">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-            <span>Download Template</span>
-          </button>
-
-          <button id="btn-demo" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold border border-white/25 transition">
-            <i data-lucide="sparkles" class="w-4 h-4 text-gold-200"></i>
+          <button id="btn-demo" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/25 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#fbbf24]"></i>
             <span>Muat Demo</span>
           </button>
 
-          <button id="btn-export" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white text-brand-800 hover:bg-brand-50 active:scale-[0.98] text-xs sm:text-sm font-bold shadow-md transition">
+          <button id="btn-export" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-[#065f46] text-xs font-bold shadow-sm transition">
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Export Excel</span>
+            <span>Export Excel (.xlsx)</span>
           </button>
 
-          <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-700 text-white text-xs font-semibold transition">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             <span>Reset Data</span>
           </button>
@@ -141,106 +135,122 @@
   </header>
 
   <!-- KONTEN UTAMA -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <!-- SATU CARD PUTIH BERSIH BERISI 4 TAB -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
 
-    <!-- KARTU STATISTIK (KPI) -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Rombel</p>
-          <p id="stat-rombel" class="text-2xl sm:text-3xl font-extrabold text-brand-800 mt-1">18</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Kelas 1A–6C</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700">
-          <i data-lucide="layers" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Guru Terdata</p>
-          <p id="stat-guru" class="text-2xl sm:text-3xl font-extrabold text-brand-800 mt-1">0</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Guru Aktif</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700">
-          <i data-lucide="users" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Jam Pelajaran</p>
-          <p id="stat-jp" class="text-2xl sm:text-3xl font-extrabold text-gold-600 mt-1">0</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">JP / Minggu</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center text-gold-600">
-          <i data-lucide="clock" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rata-rata JP / Guru</p>
-          <p id="stat-avg-jp" class="text-2xl sm:text-3xl font-extrabold text-brand-800 mt-1">0 JP</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Ideal: 24–40 JP</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center text-gold-600">
-          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL MULTI-TAB (4 TAB) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <!-- Navigasi Tab -->
-      <div class="border-b border-slate-200 px-4 sm:px-6 pt-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 bg-white">
+      <!-- BARIS 4 TAB NAVIGASI -->
+      <div class="border-b border-slate-200 px-3 sm:px-5 pt-2 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2 bg-white">
         <div class="flex flex-wrap gap-1" role="tablist">
-          <button type="button" data-tab="rombel" class="tab-btn active inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 transition">
-            <i data-lucide="book-open" class="w-4 h-4"></i>
-            <span>Per Rombel &amp; Mapel</span>
+          <button type="button" data-tab="rombel" class="tab-btn active px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap">
+            Per Rombel (1A–6C)
           </button>
-          <button type="button" data-tab="guru" class="tab-btn inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 transition">
-            <i data-lucide="user-check" class="w-4 h-4"></i>
-            <span>Rekap Total Jam Guru</span>
+          <button type="button" data-tab="guru" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap">
+            Rekap Per Guru
           </button>
-          <button type="button" data-tab="pengaturan" class="tab-btn inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 transition">
-            <i data-lucide="sliders" class="w-4 h-4"></i>
-            <span>Pengaturan Jam Minimal</span>
+          <button type="button" data-tab="matriks" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap">
+            Matriks Rombel × Mapel
           </button>
-          <button type="button" data-tab="raw" class="tab-btn inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 transition">
-            <i data-lucide="database" class="w-4 h-4"></i>
-            <span>Data Mentah / Import</span>
+          <button type="button" data-tab="pengaturan" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap">
+            Pengaturan Jam Minimal
           </button>
         </div>
 
-        <div class="pb-3 xl:pb-2 flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <span class="w-2 h-2 rounded-full bg-brand-500 inline-block"></span>
+        <div class="pb-2.5 xl:pb-2 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
           <span id="save-status">Tersimpan otomatis di browser</span>
         </div>
       </div>
 
-      <!-- TAB 1: PER ROMBEL & MAPEL -->
-      <div id="tab-rombel" class="p-4 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <label for="filter-rombel" class="text-sm font-semibold text-slate-700">Pilih Rombel:</label>
-            <select id="filter-rombel" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-              <option value="ALL">Semua Rombel (1A–6C)</option>
+      <!-- =================================================================== -->
+      <!-- TAB 1: PER ROMBEL (1A–6C)                                           -->
+      <!-- =================================================================== -->
+      <div id="tab-rombel" class="p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-tingkat" class="px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="ALL">Semua Tingkat (1A–6C)</option>
+              <option value="RENDAH">Tingkat 1–2 (Kelas Rendah)</option>
+              <option value="TINGGI">Tingkat 3–6 (Kelas Tinggi)</option>
+              <option value="1">Tingkat 1 (1A–1C)</option>
+              <option value="2">Tingkat 2 (2A–2C)</option>
+              <option value="3">Tingkat 3 (3A–3C)</option>
+              <option value="4">Tingkat 4 (4A–4C)</option>
+              <option value="5">Tingkat 5 (5A–5C)</option>
+              <option value="6">Tingkat 6 (6A–6C)</option>
             </select>
+
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="search-rombel" type="text" placeholder="Cari rombel atau nama guru..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm w-60 max-w-full focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
           </div>
-          <div class="text-xs bg-brand-50 border border-brand-100 text-brand-800 px-3 py-2 rounded-xl flex items-center gap-1.5">
-            <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-            <span><strong>Wali Kelas</strong>, <strong>Nama Guru</strong>, dan <strong>JP</strong> bisa diedit langsung tanpa dikunci.</span>
+
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] inline-block"></span>
+              <span>Guru Mapel Khusus</span>
+            </span>
+            <span class="text-slate-300">|</span>
+            <span>Semua input bisa diedit bebas</span>
           </div>
         </div>
-        <div id="rombel-container" class="space-y-6"></div>
+
+        <!-- Grid 3 Kolom Kartu Rombel -->
+        <div id="rombel-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
 
-      <!-- TAB 2: REKAP TOTAL JAM GURU -->
-      <div id="tab-guru" class="p-4 sm:p-6 hidden">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+      <!-- =================================================================== -->
+      <!-- TAB 2: REKAP PER GURU                                               -->
+      <!-- =================================================================== -->
+      <div id="tab-guru" class="p-4 sm:p-5 hidden space-y-5">
+        <!-- Kartu Statistik Ringkas -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Guru</p>
+              <p id="stat-guru" class="text-2xl font-extrabold text-[#065f46] mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#ecfdf5] text-[#047857] flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Rombel</p>
+              <p id="stat-rombel" class="text-2xl font-extrabold text-[#065f46] mt-0.5">18</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#ecfdf5] text-[#047857] flex items-center justify-center">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total JP Sekolah</p>
+              <p id="stat-jp" class="text-2xl font-extrabold text-[#d97706] mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#fffbeb] text-[#d97706] flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Rata-rata JP / Guru</p>
+              <p id="stat-avg-jp" class="text-2xl font-extrabold text-[#065f46] mt-0.5">0</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#fffbeb] text-[#d97706] flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <select id="filter-beban" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <select id="filter-beban" class="px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
               <option value="ALL">Semua Status Beban</option>
               <option value="kurang">Kurang (&lt; 24 JP)</option>
               <option value="ideal">Ideal (24–40 JP)</option>
@@ -249,23 +259,24 @@
 
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="search-guru" type="text" placeholder="Cari nama guru, kelas, mapel..." class="pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-sm w-64 max-w-full focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <input id="search-guru" type="text" placeholder="Cari nama guru..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm w-60 max-w-full focus:outline-none focus:ring-2 focus:ring-emerald-600" />
             </div>
           </div>
-
-          <div id="beban-summary" class="flex flex-wrap items-center gap-2 text-xs font-bold"></div>
+          <div id="beban-badges" class="flex flex-wrap items-center gap-2 text-xs font-semibold"></div>
         </div>
 
+        <!-- Tabel Rekap Total Jam Mengajar per Guru -->
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-sm">
-            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200 text-xs uppercase tracking-wider">
               <tr>
                 <th class="text-left px-4 py-3 font-bold w-12">No</th>
                 <th class="text-left px-4 py-3 font-bold">Nama Guru</th>
-                <th class="text-center px-4 py-3 font-bold w-36">Status Beban</th>
-                <th class="text-center px-4 py-3 font-bold w-40">Jumlah Kelas / Mapel</th>
+                <th class="text-center px-4 py-3 font-bold w-36">Peran</th>
+                <th class="text-center px-4 py-3 font-bold w-28">Jml Kelas</th>
                 <th class="text-center px-4 py-3 font-bold w-28">Total JP</th>
-                <th class="text-center px-4 py-3 font-bold w-24">Detail</th>
+                <th class="text-center px-4 py-3 font-bold w-36">Status</th>
+                <th class="text-center px-4 py-3 font-bold w-24">Rincian</th>
               </tr>
             </thead>
             <tbody id="guru-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -273,142 +284,101 @@
         </div>
       </div>
 
-      <!-- TAB 3: PENGATURAN JAM MINIMAL -->
-      <div id="tab-pengaturan" class="p-4 sm:p-6 hidden space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Pengaturan Jam Minimal per Mata Pelajaran</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Atur standar JP default untuk Kelas 1–2 dan Kelas 3–6. Klik <strong>Terapkan ke Semua Rombel</strong> untuk memperbarui 18 rombel sekaligus.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-reset-minjp" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition">
-              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-              <span>Reset ke Standar Awal</span>
-            </button>
-            <button id="btn-apply-minjp" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              <i data-lucide="check-check" class="w-4 h-4"></i>
-              <span>Terapkan ke Semua Rombel</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Tabel Jam Minimal Kelas 1-2 -->
-          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
-            <div class="bg-brand-800 text-white px-4 py-3 flex items-center justify-between">
-              <h3 class="font-bold text-sm sm:text-base">Standar Jam Minimal Kelas 1–2</h3>
-              <span id="sum-minjp-12" class="px-2.5 py-0.5 rounded-full bg-gold-500 text-white text-xs font-extrabold">0 JP</span>
-            </div>
-            <table class="w-full text-sm">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                <tr>
-                  <th class="text-left px-4 py-2.5 font-bold w-12">No</th>
-                  <th class="text-left px-4 py-2.5 font-bold">Mata Pelajaran</th>
-                  <th class="text-center px-4 py-2.5 font-bold w-32">Jam Minimal (JP)</th>
-                </tr>
-              </thead>
-              <tbody id="minjp-12-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-
-          <!-- Tabel Jam Minimal Kelas 3-6 -->
-          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
-            <div class="bg-brand-800 text-white px-4 py-3 flex items-center justify-between">
-              <h3 class="font-bold text-sm sm:text-base">Standar Jam Minimal Kelas 3–6</h3>
-              <span id="sum-minjp-36" class="px-2.5 py-0.5 rounded-full bg-gold-500 text-white text-xs font-extrabold">0 JP</span>
-            </div>
-            <table class="w-full text-sm">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                <tr>
-                  <th class="text-left px-4 py-2.5 font-bold w-12">No</th>
-                  <th class="text-left px-4 py-2.5 font-bold">Mata Pelajaran</th>
-                  <th class="text-center px-4 py-2.5 font-bold w-32">Jam Minimal (JP)</th>
-                </tr>
-              </thead>
-              <tbody id="minjp-36-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: DATA MENTAH / IMPORT -->
-      <div id="tab-raw" class="p-4 sm:p-6 hidden space-y-5">
-        <!-- Petunjuk Format Excel -->
-        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 sm:p-5 text-brand-900">
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 mt-0.5">
-              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-            </div>
-            <div class="space-y-1.5 text-xs sm:text-sm">
-              <h3 class="font-extrabold text-brand-800">Petunjuk Format Excel &amp; Logika Otomatisasi</h3>
-              <ul class="list-disc list-inside space-y-1 text-brand-800/90">
-                <li>Kolom wajib pada file Excel (<strong>.xlsx / .xls / .csv</strong>): <strong>Nama Guru</strong>, <strong>Kelas</strong>, <strong>Mapel</strong> (huruf besar/kecil bebas).</li>
-                <li>Jika kolom Mapel berisi <strong>Guru Kelas</strong> atau <strong>Wali Kelas</strong>, maka guru tersebut otomatis ditetapkan sebagai <strong>Wali Kelas</strong> di rombel itu.</li>
-                <li>Semua mapel lain di rombel tersebut yang belum memiliki guru khusus dari Excel akan otomatis diisi oleh <strong>Wali Kelas (Guru Kelas)</strong>.</li>
-                <li>Jam pelajaran (<strong>JP</strong>) otomatis mengikuti standar dari tab <strong>Pengaturan Jam Minimal</strong>.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
+      <!-- =================================================================== -->
+      <!-- TAB 3: MATRIKS ROMBEL × MAPEL                                       -->
+      <!-- =================================================================== -->
+      <div id="tab-matriks" class="p-4 sm:p-5 hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
-            Log Data Excel Terakhir (<span id="raw-count">0</span> baris)
-          </h3>
-          <button id="btn-reapply-raw" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            <span>Proses Ulang ke 18 Rombel</span>
-          </button>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-800">Matriks Pembagian Guru &amp; Jam (18 Rombel × 9 Mapel)</h2>
+            <p class="text-xs text-slate-500">Pantau kelengkapan guru pengampu dan jam pelajaran secara menyeluruh dalam satu tabel.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Mapel Khusus</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#047857]"></span>Guru Kelas</span>
+          </div>
         </div>
 
         <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-sm">
-            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+          <table class="w-full text-xs border-collapse">
+            <thead class="bg-[#065f46] text-white">
               <tr>
-                <th class="text-left px-4 py-3 font-bold w-12">No</th>
-                <th class="text-left px-4 py-3 font-bold">Nama Guru</th>
-                <th class="text-center px-4 py-3 font-bold w-24">Kelas</th>
-                <th class="text-left px-4 py-3 font-bold w-40">Mapel (Normalisasi)</th>
-                <th class="text-center px-4 py-3 font-bold w-32">Status</th>
-                <th class="text-center px-4 py-3 font-bold w-20">Hapus</th>
+                <th class="px-3 py-2.5 text-left font-bold sticky left-0 bg-[#065f46] z-10 border-r border-emerald-700 w-20">Rombel</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">PAI</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">PKn</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">B. Indo</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">MTK</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">IPAS</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">Seni Rupa</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">PJOK</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">B. Inggris</th>
+                <th class="px-2.5 py-2.5 text-center font-bold border-r border-emerald-700">B. Jawa</th>
+                <th class="px-3 py-2.5 text-center font-bold bg-[#047857]">Total JP</th>
               </tr>
             </thead>
-            <tbody id="raw-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            <tbody id="matriks-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
           </table>
         </div>
       </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: PENGATURAN JAM MINIMAL                                       -->
+      <!-- =================================================================== -->
+      <div id="tab-pengaturan" class="p-4 sm:p-6 hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Kotak Kiri: Kelas Rendah (1 - 2) -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
+            <h2 class="text-base font-bold text-slate-900">Kelas Rendah (Kelas 1 – 2)</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Standar jam pelajaran (JP/minggu) otomatis saat membaca file Excel.</p>
+            <div id="grid-minjp-12" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Kotak Kanan: Kelas Tinggi (3 - 6) -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
+            <h2 class="text-base font-bold text-slate-900">Kelas Tinggi (Kelas 3 – 6)</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Standar jam pelajaran (JP/minggu) otomatis saat membaca file Excel.</p>
+            <div id="grid-minjp-36" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="btn-apply-minjp" type="button" class="px-5 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-sm font-bold shadow-sm transition">
+            Terapkan ke Semua Rombel (1A–6C)
+          </button>
+          <button id="btn-reset-minjp" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold border border-slate-200 transition">
+            Kembalikan Default Standar
+          </button>
+        </div>
+      </div>
+
     </section>
 
     <datalist id="guru-datalist"></datalist>
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>Aplikasi Pembagian Jam Mengajar SD (18 Rombel: 1A–6C)</p>
-      <p>Penyimpanan lokal aktif di browser (<code>localStorage</code>).</p>
-    </div>
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-6 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span>Pembagian Jam Mengajar SD (18 Rombel: 1A–6C)</span>
+    <span>Data tersimpan secara lokal di browser Anda.</span>
   </footer>
 
   <!-- MODAL KONFIRMASI RESET -->
   <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
-      <div class="flex items-center gap-3 text-rose-600 mb-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
           <i data-lucide="alert-triangle" class="w-5 h-5"></i>
         </div>
-        <h3 class="text-lg font-extrabold text-slate-900">Reset Semua Data?</h3>
+        <h3 class="text-base font-extrabold text-slate-900">Reset Semua Data?</h3>
       </div>
-      <p class="text-sm text-slate-600 leading-relaxed mb-5">
-        Seluruh data pembagian jam mengajar, nama guru, wali kelas, dan log import Excel akan dihapus. Standar jam minimal akan dikembalikan ke default.
+      <p class="text-sm text-slate-600 mb-5">
+        Seluruh data pembagian jam mengajar, nama guru, dan wali kelas akan dikosongkan. Standar jam minimal akan dikembalikan ke default.
       </p>
-      <div class="flex items-center justify-end gap-2.5">
-        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
           Batal
         </button>
-        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white shadow-sm transition">
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white">
           Ya, Reset Data
         </button>
       </div>
@@ -420,9 +390,9 @@
 
   <script>
     // =========================================================================
-    // 1. KONFIGURASI ROMBEL, MAPEL & STANDAR JAM MINIMAL DEFAULT
+    // 1. KONFIGURASI DASAR
     // =========================================================================
-    const STORAGE_KEY = 'pembagian_jam_sd_18_rombel_v3';
+    const STORAGE_KEY = 'pembagian_jam_sd_18_rombel_v4';
 
     const ROMBELS = [
       '1A', '1B', '1C',
@@ -433,9 +403,11 @@
       '6A', '6B', '6C'
     ];
 
+    const ALL_MAPELS = ['PAI', 'PKn', 'B. Indo', 'MTK', 'IPAS', 'Seni Rupa', 'PJOK', 'B. Inggris', 'B. Jawa'];
+
     const DEFAULT_MIN_JP_1_2 = [
       { mapel: 'PAI', jp: 3 },
-      { mapel: 'PKN', jp: 4 },
+      { mapel: 'PKn', jp: 4 },
       { mapel: 'B. Indo', jp: 6 },
       { mapel: 'MTK', jp: 4 },
       { mapel: 'Seni Rupa', jp: 3 },
@@ -446,7 +418,7 @@
 
     const DEFAULT_MIN_JP_3_6 = [
       { mapel: 'PAI', jp: 3 },
-      { mapel: 'PKN', jp: 4 },
+      { mapel: 'PKn', jp: 4 },
       { mapel: 'B. Indo', jp: 6 },
       { mapel: 'MTK', jp: 5 },
       { mapel: 'IPAS', jp: 5 },
@@ -456,27 +428,24 @@
       { mapel: 'B. Jawa', jp: 2 }
     ];
 
-    function cloneDefaults(arr) {
-      return arr.map((item) => ({ mapel: item.mapel, jp: item.jp }));
-    }
+    const cloneList = (arr) => arr.map((x) => ({ mapel: x.mapel, jp: x.jp }));
 
     let state = {
       activeTab: 'rombel',
       expandedTeachers: new Set(),
-      minJp12: cloneDefaults(DEFAULT_MIN_JP_1_2),
-      minJp36: cloneDefaults(DEFAULT_MIN_JP_3_6),
-      rawRows: [],
+      minJp12: cloneList(DEFAULT_MIN_JP_1_2),
+      minJp36: cloneList(DEFAULT_MIN_JP_3_6),
       schedule: {}
     };
 
     function createEmptySchedule(minJp12, minJp36) {
-      const schedule = {};
+      const sched = {};
       ROMBELS.forEach((rombel) => {
         const tingkat = parseInt(rombel.charAt(0), 10);
         const tpl = tingkat <= 2 ? minJp12 : minJp36;
-        schedule[rombel] = {
-          rombel: rombel,
-          tingkat: tingkat,
+        sched[rombel] = {
+          rombel,
+          tingkat,
           waliKelas: '',
           items: tpl.map((m) => ({
             mapel: m.mapel,
@@ -486,21 +455,15 @@
           }))
         };
       });
-      return schedule;
+      return sched;
     }
 
-    state.schedule = createEmptySchedule(state.minJp12, state.minJp36);
-
     // =========================================================================
-    // 2. UTILITAS (Icons, Escape HTML, Toast, Normalisasi)
+    // 2. UTILITAS
     // =========================================================================
     function refreshIcons() {
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        try {
-          window.lucide.createIcons();
-        } catch (err) {
-          console.warn('Lucide error:', err);
-        }
+        try { window.lucide.createIcons(); } catch (e) {}
       }
     }
 
@@ -513,38 +476,30 @@
         .replace(/'/g, '&#39;');
     }
 
-    function showToast(message, type) {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const palette = {
-        success: 'bg-brand-800 text-white border-brand-600',
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      if (!c) return;
+      const styles = {
+        success: 'bg-[#065f46] text-white border-[#047857]',
         error: 'bg-rose-700 text-white border-rose-500',
-        warning: 'bg-gold-600 text-white border-gold-500',
+        warning: 'bg-[#d97706] text-white border-[#f59e0b]',
         info: 'bg-slate-800 text-white border-slate-600'
       };
-      const icons = {
-        success: 'check-circle-2',
-        error: 'x-circle',
-        warning: 'alert-circle',
-        info: 'info'
-      };
-      const toast = document.createElement('div');
-      toast.className = `toast-anim pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium ${palette[type] || palette.info}`;
-      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
-      refreshIcons();
+      const el = document.createElement('div');
+      el.className = `toast-anim pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      c.appendChild(el);
       setTimeout(() => {
-        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 260);
-      }, 3400);
+        el.style.transition = 'opacity 0.25s ease';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
     }
 
     function normalizeKelas(raw) {
       if (!raw) return '';
-      const cleaned = String(raw).toUpperCase().replace(/KELAS|ROMBEL|KLS/g, '').replace(/\s+/g, '').trim();
-      return ROMBELS.includes(cleaned) ? cleaned : '';
+      const s = String(raw).toUpperCase().replace(/KELAS|ROMBEL|KLS/g, '').replace(/\s+/g, '').trim();
+      return ROMBELS.includes(s) ? s : '';
     }
 
     function normalizeMapel(raw) {
@@ -552,7 +507,7 @@
       const s = String(raw).toLowerCase().replace(/[.\-_,]/g, ' ').replace(/\s+/g, ' ').trim();
       if (s.includes('guru kelas') || s === 'gk' || s.includes('wali kelas') || s === 'tematik') return 'Guru Kelas';
       if (s === 'pai' || s.includes('agama') || s.includes('islam')) return 'PAI';
-      if (s === 'pkn' || s === 'ppkn' || s.includes('pancasila') || s.includes('kewarganegaraan')) return 'PKN';
+      if (s === 'pkn' || s === 'ppkn' || s.includes('pancasila') || s.includes('kewarganegaraan')) return 'PKn';
       if (s === 'bindo' || s === 'b indo' || s.includes('indonesia') || s === 'bi') return 'B. Indo';
       if (s === 'mtk' || s === 'mat' || s.includes('matematika')) return 'MTK';
       if (s === 'ipas' || s === 'ipa' || s === 'ips' || s.includes('alam dan sosial')) return 'IPAS';
@@ -568,23 +523,17 @@
     // =========================================================================
     function saveState() {
       try {
-        const payload = {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
           minJp12: state.minJp12,
           minJp36: state.minJp36,
-          rawRows: state.rawRows,
           schedule: state.schedule
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        }));
         const el = document.getElementById('save-status');
         if (el) {
           const now = new Date();
-          const hh = String(now.getHours()).padStart(2, '0');
-          const mm = String(now.getMinutes()).padStart(2, '0');
-          el.textContent = `Tersimpan otomatis pukul ${hh}:${mm}`;
+          el.textContent = `Tersimpan otomatis ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         }
-      } catch (err) {
-        console.error('Gagal menyimpan localStorage:', err);
-      }
+      } catch (e) {}
     }
 
     function loadState() {
@@ -595,167 +544,20 @@
         if (parsed && typeof parsed === 'object') {
           if (Array.isArray(parsed.minJp12) && parsed.minJp12.length) state.minJp12 = parsed.minJp12;
           if (Array.isArray(parsed.minJp36) && parsed.minJp36.length) state.minJp36 = parsed.minJp36;
-          if (Array.isArray(parsed.rawRows)) state.rawRows = parsed.rawRows;
           if (parsed.schedule && typeof parsed.schedule === 'object') {
-            const fresh = createEmptySchedule(state.minJp12, state.minJp36);
-            ROMBELS.forEach((r) => {
-              if (parsed.schedule[r] && Array.isArray(parsed.schedule[r].items)) {
-                fresh[r].waliKelas = String(parsed.schedule[r].waliKelas || '');
-                fresh[r].items = parsed.schedule[r].items.map((it) => ({
-                  mapel: String(it.mapel || ''),
-                  jp: Math.max(0, Number(it.jp) || 0),
-                  guru: String(it.guru || ''),
-                  isSpecialist: Boolean(it.isSpecialist)
-                }));
-              }
-            });
-            state.schedule = fresh;
+            state.schedule = parsed.schedule;
+            return true;
           }
-          return true;
         }
-      } catch (err) {
-        console.warn('Gagal membaca localStorage:', err);
-      }
+      } catch (e) {}
       return false;
     }
 
     // =========================================================================
-    // 4. LOGIKA OTOMATISASI EXCEL & RAW DATA
+    // 4. DATA DEMO & EXCEL IMPORT / EXPORT
     // =========================================================================
-    function applyRawRowsToSchedule() {
-      const newSchedule = createEmptySchedule(state.minJp12, state.minJp36);
-      const classTeachers = {};
-      const specialistMap = {};
-
-      let validCount = 0;
-      let skippedCount = 0;
-
-      state.rawRows.forEach((row) => {
-        if (!row.valid) {
-          skippedCount += 1;
-          return;
-        }
-        validCount += 1;
-        if (row.mapelNorm === 'Guru Kelas') {
-          classTeachers[row.kelasNorm] = row.namaGuru;
-        } else {
-          if (!specialistMap[row.kelasNorm]) specialistMap[row.kelasNorm] = {};
-          specialistMap[row.kelasNorm][row.mapelNorm] = row.namaGuru;
-        }
-      });
-
-      ROMBELS.forEach((rombel) => {
-        const wali = classTeachers[rombel] || '';
-        const specs = specialistMap[rombel] || {};
-        newSchedule[rombel].waliKelas = wali;
-
-        newSchedule[rombel].items.forEach((item) => {
-          if (specs[item.mapel]) {
-            item.guru = specs[item.mapel];
-            item.isSpecialist = true;
-          } else if (wali) {
-            item.guru = wali;
-            item.isSpecialist = false;
-          } else {
-            item.guru = '';
-            item.isSpecialist = false;
-          }
-        });
-      });
-
-      state.schedule = newSchedule;
-      saveState();
-      renderAll();
-      return { validCount, skippedCount };
-    }
-
-    function parseSheetRows(jsonRows) {
-      const parsed = [];
-      jsonRows.forEach((row) => {
-        let nama = '';
-        let kelasRaw = '';
-        let mapelRaw = '';
-
-        Object.keys(row).forEach((key) => {
-          const k = key.toLowerCase().trim();
-          const val = String(row[key] == null ? '' : row[key]).trim();
-          if (k.includes('nama') || k.includes('guru')) {
-            if (!nama) nama = val;
-          } else if (k.includes('kelas') || k.includes('rombel')) {
-            if (!kelasRaw) kelasRaw = val;
-          } else if (k.includes('mapel') || k.includes('pelajaran') || k.includes('tugas')) {
-            if (!mapelRaw) mapelRaw = val;
-          }
-        });
-
-        const kelasNorm = normalizeKelas(kelasRaw);
-        const mapelNorm = normalizeMapel(mapelRaw);
-        const valid = Boolean(nama && kelasNorm && mapelNorm);
-
-        parsed.push({
-          namaGuru: nama || '-',
-          kelasRaw: kelasRaw || '-',
-          mapelRaw: mapelRaw || '-',
-          kelasNorm: kelasNorm,
-          mapelNorm: mapelNorm,
-          valid: valid
-        });
-      });
-      return parsed;
-    }
-
-    function handleExcelUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      if (!window.XLSX) {
-        showToast('Library SheetJS belum siap. Periksa koneksi internet Anda.', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const ws = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
-
-          if (!rows.length) {
-            showToast('File Excel kosong atau tidak memiliki baris data.', 'warning');
-            return;
-          }
-
-          state.rawRows = parseSheetRows(rows);
-          const { validCount, skippedCount } = applyRawRowsToSchedule();
-
-          if (validCount === 0) {
-            showToast('Tidak ada baris valid. Pastikan kolom: Nama Guru, Kelas, Mapel.', 'error');
-          } else if (skippedCount > 0) {
-            showToast(`Import selesai: ${validCount} valid, ${skippedCount} baris dilewati.`, 'warning');
-          } else {
-            showToast(`Berhasil import ${validCount} data guru dan menyusun 18 rombel!`, 'success');
-          }
-        } catch (err) {
-          console.error('Error membaca Excel:', err);
-          showToast('Gagal membaca file Excel. Pastikan format .xlsx, .xls, atau .csv valid.', 'error');
-        } finally {
-          event.target.value = '';
-        }
-      };
-      reader.onerror = () => {
-        showToast('Gagal membaca file dari perangkat.', 'error');
-        event.target.value = '';
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    // =========================================================================
-    // 5. DEMO, TEMPLATE & EXPORT EXCEL MULTI-SHEET
-    // =========================================================================
-    function generateDemoRows() {
-      const waliList = [
+    function buildDemoSchedule() {
+      const waliNames = [
         'Siti Aminah, S.Pd.', 'Rina Kusuma, S.Pd.', 'Dewi Lestari, S.Pd.',
         'Budi Santoso, S.Pd.', 'Sri Wahyuni, S.Pd.', 'Hendra Wijaya, S.Pd.',
         'Agus Setiawan, S.Pd.', 'Nur Hidayah, S.Pd.', 'Eko Prasetyo, S.Pd.',
@@ -763,262 +565,349 @@
         'Dian Purnama, S.Pd.', 'Arief Rahman, S.Pd.', 'Lestari Wulan, S.Pd.',
         'Wahyu Nugroho, S.Pd.', 'Indah Permata, S.Pd.', 'Joko Susilo, S.Pd.'
       ];
-      const rows = [];
+      const sched = createEmptySchedule(state.minJp12, state.minJp36);
       ROMBELS.forEach((rombel, idx) => {
-        rows.push({ 'Nama Guru': waliList[idx], 'Kelas': rombel, 'Mapel': 'Guru Kelas' });
-      });
-      ROMBELS.forEach((rombel, idx) => {
-        const pai = idx < 6 ? 'Ust. Ahmad Fauzi, S.Pd.I.' : (idx < 12 ? 'Ust. M. Ridwan, S.Pd.I.' : 'Ustzh. Maryam, S.Pd.I.');
-        rows.push({ 'Nama Guru': pai, 'Kelas': rombel, 'Mapel': 'PAI' });
-      });
-      ROMBELS.forEach((rombel, idx) => {
-        const pjok = idx < 9 ? 'Bambang Riyadi, S.Pd.' : 'Rizky Ramadhan, S.Pd.';
-        rows.push({ 'Nama Guru': pjok, 'Kelas': rombel, 'Mapel': 'PJOK' });
-      });
-      ['4A', '4B', '4C', '5A', '5B', '5C', '6A', '6B', '6C'].forEach((rombel) => {
-        rows.push({ 'Nama Guru': 'Ms. Sarah Amelia, S.Pd.', 'Kelas': rombel, 'Mapel': 'B. Inggris' });
-      });
-      return rows;
-    }
+        const wali = waliNames[idx];
+        const paiGuru = idx < 6 ? 'Ust. Ahmad Fauzi, S.Pd.I.' : (idx < 12 ? 'Ust. M. Ridwan, S.Pd.I.' : 'Ustzh. Maryam, S.Pd.I.');
+        const pjokGuru = idx < 9 ? 'Bambang Riyadi, S.Pd.' : 'Rizky Ramadhan, S.Pd.';
+        const jawaGuru = idx < 6 ? 'Rodhatul Alawiyah, S.Pd.' : '';
+        const inggrisGuru = idx >= 9 ? 'Ms. Sarah Amelia, S.Pd.' : '';
 
-    function loadDemoData() {
-      state.rawRows = parseSheetRows(generateDemoRows());
-      applyRawRowsToSchedule();
-      showToast('Data demo 18 rombel berhasil dimuat!', 'success');
-    }
-
-    function downloadTemplateExcel() {
-      if (!window.XLSX) {
-        showToast('Library SheetJS belum siap.', 'error');
-        return;
-      }
-      try {
-        const rows = [
-          { 'Nama Guru': 'Siti Aminah, S.Pd.', 'Kelas': '1A', 'Mapel': 'Guru Kelas' },
-          { 'Nama Guru': 'Rina Kusuma, S.Pd.', 'Kelas': '1B', 'Mapel': 'Guru Kelas' },
-          { 'Nama Guru': 'Ust. Ahmad Fauzi, S.Pd.I.', 'Kelas': '1A', 'Mapel': 'PAI' },
-          { 'Nama Guru': 'Bambang Riyadi, S.Pd.', 'Kelas': '1A', 'Mapel': 'PJOK' },
-          { 'Nama Guru': 'Ms. Sarah Amelia, S.Pd.', 'Kelas': '4A', 'Mapel': 'B. Inggris' }
-        ];
-        const wb = XLSX.utils.book_new();
-        const ws = XLSX.utils.json_to_sheet(rows);
-        ws['!cols'] = [{ wch: 28 }, { wch: 10 }, { wch: 18 }];
-        XLSX.utils.book_append_sheet(wb, ws, 'Template_Import');
-        XLSX.writeFile(wb, 'Template_Pembagian_Jam_SD.xlsx');
-        showToast('Template Excel berhasil diunduh!', 'success');
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal mengunduh template Excel.', 'error');
-      }
-    }
-
-    function exportToExcel() {
-      if (!window.XLSX) {
-        showToast('Library SheetJS belum siap.', 'error');
-        return;
-      }
-      try {
-        const wb = XLSX.utils.book_new();
-
-        // Sheet 1: Rekap_Rombel
-        const s1 = ROMBELS.map((rombel, idx) => {
-          const d = state.schedule[rombel];
-          const totalJp = d.items.reduce((sum, i) => sum + (Number(i.jp) || 0), 0);
-          return {
-            'No': idx + 1,
-            'Rombel': rombel,
-            'Tingkat': `Kelas ${d.tingkat}`,
-            'Wali Kelas': d.waliKelas || '-',
-            'Jumlah Mapel': d.items.length,
-            'Total JP': totalJp
-          };
+        sched[rombel].waliKelas = wali;
+        sched[rombel].items.forEach((item) => {
+          if (item.mapel === 'PAI') {
+            item.guru = paiGuru;
+            item.isSpecialist = true;
+          } else if (item.mapel === 'PJOK') {
+            item.guru = pjokGuru;
+            item.isSpecialist = true;
+          } else if (item.mapel === 'B. Jawa' && jawaGuru) {
+            item.guru = jawaGuru;
+            item.isSpecialist = true;
+          } else if (item.mapel === 'B. Inggris' && inggrisGuru) {
+            item.guru = inggrisGuru;
+            item.isSpecialist = true;
+          } else {
+            item.guru = wali;
+            item.isSpecialist = false;
+          }
         });
-        const ws1 = XLSX.utils.json_to_sheet(s1);
-        ws1['!cols'] = [{ wch: 5 }, { wch: 10 }, { wch: 10 }, { wch: 28 }, { wch: 14 }, { wch: 10 }];
-        XLSX.utils.book_append_sheet(wb, ws1, 'Rekap_Rombel');
-
-        // Sheet 2: Detail_Semua_Mapel
-        const s2 = [];
-        ROMBELS.forEach((rombel) => {
-          const d = state.schedule[rombel];
-          d.items.forEach((it) => {
-            s2.push({
-              'Rombel': rombel,
-              'Tingkat': `Kelas ${d.tingkat}`,
-              'Wali Kelas': d.waliKelas || '-',
-              'Mapel': it.mapel,
-              'Nama Guru': it.guru || '-',
-              'JP': Number(it.jp) || 0,
-              'Keterangan': it.isSpecialist ? 'Mapel Khusus' : 'Guru Kelas'
-            });
-          });
-        });
-        const ws2 = XLSX.utils.json_to_sheet(s2);
-        ws2['!cols'] = [{ wch: 10 }, { wch: 10 }, { wch: 26 }, { wch: 16 }, { wch: 26 }, { wch: 8 }, { wch: 15 }];
-        XLSX.utils.book_append_sheet(wb, ws2, 'Detail_Semua_Mapel');
-
-        // Sheet 3: Rekap_Total_Jam_Guru
-        const recap = buildTeacherRecap();
-        const s3 = recap.map((g, idx) => {
-          const status = g.totalJp < 24 ? 'Kurang (< 24 JP)' : (g.totalJp <= 40 ? 'Ideal (24-40 JP)' : 'Berlebih (> 40 JP)');
-          return {
-            'No': idx + 1,
-            'Nama Guru': g.nama,
-            'Total JP': Number(g.totalJp) || 0,
-            'Status Beban Kerja': status,
-            'Jumlah Kelas': g.rombelSet.size,
-            'Jumlah Mapel': g.details.length,
-            'Rincian Mengajar': g.details.map((x) => `${x.rombel} ${x.mapel} (${x.jp} JP)`).join('; ')
-          };
-        });
-        const ws3 = XLSX.utils.json_to_sheet(s3);
-        ws3['!cols'] = [{ wch: 5 }, { wch: 28 }, { wch: 10 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 60 }];
-        XLSX.utils.book_append_sheet(wb, ws3, 'Rekap_Total_Jam_Guru');
-
-        XLSX.writeFile(wb, 'Hasil_Pembagian_Jam_Mengajar_SD.xlsx');
-        showToast('File Excel multi-sheet berhasil diekspor!', 'success');
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal mengekspor file Excel.', 'error');
-      }
+      });
+      return sched;
     }
 
-    // =========================================================================
-    // 6. PERHITUNGAN REKAP & STATISTIK
-    // =========================================================================
+    function applyUploadedRows(jsonRows) {
+      const waliMap = {};
+      const specMap = {};
+      let validCount = 0;
+
+      jsonRows.forEach((row) => {
+        let nama = '', kelasRaw = '', mapelRaw = '';
+        Object.keys(row).forEach((key) => {
+          const k = key.toLowerCase().trim();
+          const val = String(row[key] == null ? '' : row[key]).trim();
+          if (k.includes('nama') || k.includes('guru')) { if (!nama) nama = val; }
+          else if (k.includes('kelas') || k.includes('rombel')) { if (!kelasRaw) kelasRaw = val; }
+          else if (k.includes('mapel') || k.includes('pelajaran') || k.includes('tugas')) { if (!mapelRaw) mapelRaw = val; }
+        });
+
+        const kelas = normalizeKelas(kelasRaw);
+        const mapel = normalizeMapel(mapelRaw);
+        if (!nama || !kelas || !mapel) return;
+
+        validCount++;
+        if (mapel === 'Guru Kelas') {
+          waliMap[kelas] = nama;
+        } else {
+          if (!specMap[kelas]) specMap[kelas] = {};
+          specMap[kelas][mapel] = nama;
+        }
+      });
+
+      const sched = createEmptySchedule(state.minJp12, state.minJp36);
+      ROMBELS.forEach((rombel) => {
+        const wali = waliMap[rombel] || '';
+        const specs = specMap[rombel] || {};
+        sched[rombel].waliKelas = wali;
+        sched[rombel].items.forEach((item) => {
+          if (specs[item.mapel]) {
+            item.guru = specs[item.mapel];
+            item.isSpecialist = true;
+          } else if (wali) {
+            item.guru = wali;
+            item.isSpecialist = false;
+          }
+        });
+      });
+
+      state.schedule = sched;
+      saveState();
+      renderAll();
+      return validCount;
+    }
+
+    function handleExcelUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!window.XLSX) { showToast('Library SheetJS belum siap.', 'error'); return; }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+          if (!rows.length) { showToast('File Excel kosong.', 'warning'); return; }
+          const valid = applyUploadedRows(rows);
+          if (valid === 0) {
+            showToast('Format kolom tidak cocok. Wajib: Nama Guru, Kelas, Mapel.', 'error');
+          } else {
+            showToast(`Berhasil membaca ${valid} data valid & menyusun 18 rombel!`, 'success');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file Excel.', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function downloadTemplate() {
+      if (!window.XLSX) return;
+      const rows = [
+        { 'Nama Guru': 'Siti Aminah, S.Pd.', 'Kelas': '1A', 'Mapel': 'Guru Kelas' },
+        { 'Nama Guru': 'Ust. Ahmad Fauzi, S.Pd.I.', 'Kelas': '1A', 'Mapel': 'PAI' },
+        { 'Nama Guru': 'Bambang Riyadi, S.Pd.', 'Kelas': '1A', 'Mapel': 'PJOK' },
+        { 'Nama Guru': 'Ms. Sarah Amelia, S.Pd.', 'Kelas': '4A', 'Mapel': 'B. Inggris' }
+      ];
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [{ wch: 28 }, { wch: 10 }, { wch: 18 }];
+      XLSX.utils.book_append_sheet(wb, ws, 'Template_Import');
+      XLSX.writeFile(wb, 'Template_Pembagian_Jam_SD.xlsx');
+      showToast('Template Excel diunduh.', 'success');
+    }
+
     function buildTeacherRecap() {
       const map = new Map();
       ROMBELS.forEach((rombel) => {
-        const data = state.schedule[rombel];
-        data.items.forEach((it) => {
+        const d = state.schedule[rombel];
+        const wali = String(d.waliKelas || '').trim();
+        d.items.forEach((it) => {
           const nama = String(it.guru || '').trim();
           if (!nama) return;
           if (!map.has(nama)) {
             map.set(nama, {
-              nama: nama,
+              nama,
               totalJp: 0,
               rombelSet: new Set(),
-              waliKelas: [],
+              waliSet: new Set(),
               details: []
             });
           }
-          const entry = map.get(nama);
-          const jpNum = Number(it.jp) || 0;
-          entry.totalJp += jpNum;
-          entry.rombelSet.add(rombel);
-          entry.details.push({
-            rombel: rombel,
-            mapel: it.mapel,
-            jp: jpNum,
-            isSpecialist: Boolean(it.isSpecialist)
-          });
+          const rec = map.get(nama);
+          const jp = Number(it.jp) || 0;
+          rec.totalJp += jp;
+          rec.rombelSet.add(rombel);
+          rec.details.push({ rombel, mapel: it.mapel, jp, isSpecialist: it.isSpecialist });
         });
-        const wali = String(data.waliKelas || '').trim();
-        if (wali && map.has(wali)) map.get(wali).waliKelas.push(rombel);
+        if (wali && map.has(wali)) map.get(wali).waliSet.add(rombel);
       });
       return Array.from(map.values()).sort((a, b) => b.totalJp - a.totalJp || a.nama.localeCompare(b.nama));
     }
 
-    function updateStats() {
-      const recap = buildTeacherRecap();
-      let totalJp = 0;
-      ROMBELS.forEach((r) => {
-        state.schedule[r].items.forEach((it) => { totalJp += Number(it.jp) || 0; });
-      });
-      const avg = recap.length > 0 ? (totalJp / recap.length).toFixed(1) : '0';
+    function exportExcel() {
+      if (!window.XLSX) return;
+      try {
+        const wb = XLSX.utils.book_new();
 
-      document.getElementById('stat-rombel').textContent = ROMBELS.length;
-      document.getElementById('stat-guru').textContent = recap.length;
-      document.getElementById('stat-jp').textContent = totalJp;
-      document.getElementById('stat-avg-jp').textContent = `${avg} JP`;
+        // Sheet 1: Per_Rombel
+        const s1 = [];
+        ROMBELS.forEach((rombel) => {
+          const d = state.schedule[rombel];
+          d.items.forEach((it) => {
+            s1.push({
+              'Rombel': rombel,
+              'Tingkat': `Kelas ${d.tingkat}`,
+              'Wali Kelas': d.waliKelas || '-',
+              'Mapel': it.mapel,
+              'Guru Pengampu': it.guru || '-',
+              'JP': Number(it.jp) || 0,
+              'Keterangan': it.isSpecialist ? 'Guru Mapel Khusus' : 'Guru Kelas'
+            });
+          });
+        });
+        const ws1 = XLSX.utils.json_to_sheet(s1);
+        ws1['!cols'] = [{ wch: 10 }, { wch: 10 }, { wch: 26 }, { wch: 14 }, { wch: 26 }, { wch: 8 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, ws1, 'Per_Rombel');
 
-      const dl = document.getElementById('guru-datalist');
-      if (dl) dl.innerHTML = recap.map((g) => `<option value="${escapeHtml(g.nama)}"></option>`).join('');
+        // Sheet 2: Rekap_Total_Jam_Guru
+        const recap = buildTeacherRecap();
+        const s2 = recap.map((g, i) => ({
+          'No': i + 1,
+          'Nama Guru': g.nama,
+          'Peran': g.waliSet.size > 0 ? 'Wali Kelas' : 'Guru Mapel',
+          'Jumlah Kelas': g.rombelSet.size,
+          'Total JP': Number(g.totalJp) || 0,
+          'Status Beban': g.totalJp < 24 ? 'Kurang' : (g.totalJp <= 40 ? 'Ideal' : 'Berlebih'),
+          'Rincian': g.details.map((d) => `${d.rombel} ${d.mapel} (${d.jp})`).join('; ')
+        }));
+        const ws2 = XLSX.utils.json_to_sheet(s2);
+        ws2['!cols'] = [{ wch: 5 }, { wch: 28 }, { wch: 14 }, { wch: 12 }, { wch: 10 }, { wch: 14 }, { wch: 55 }];
+        XLSX.utils.book_append_sheet(wb, ws2, 'Rekap_Total_Jam_Guru');
+
+        // Sheet 3: Matriks_Rombel_Mapel
+        const s3 = ROMBELS.map((rombel) => {
+          const d = state.schedule[rombel];
+          const row = { 'Rombel': rombel };
+          let sum = 0;
+          ALL_MAPELS.forEach((m) => {
+            const found = d.items.find((x) => x.mapel === m);
+            if (found) {
+              row[m] = `${found.guru || '-'} (${found.jp} JP)`;
+              sum += Number(found.jp) || 0;
+            } else {
+              row[m] = '-';
+            }
+          });
+          row['Total JP'] = sum;
+          return row;
+        });
+        const ws3 = XLSX.utils.json_to_sheet(s3);
+        XLSX.utils.book_append_sheet(wb, ws3, 'Matriks_Rombel_Mapel');
+
+        // Sheet 4: Pengaturan_JP_Minimal
+        const s4 = [];
+        state.minJp12.forEach((x) => s4.push({ 'Kelompok': 'Kelas 1-2 (Rendah)', 'Mapel': x.mapel, 'JP Minimal': Number(x.jp) || 0 }));
+        state.minJp36.forEach((x) => s4.push({ 'Kelompok': 'Kelas 3-6 (Tinggi)', 'Mapel': x.mapel, 'JP Minimal': Number(x.jp) || 0 }));
+        const ws4 = XLSX.utils.json_to_sheet(s4);
+        ws4['!cols'] = [{ wch: 22 }, { wch: 16 }, { wch: 12 }];
+        XLSX.utils.book_append_sheet(wb, ws4, 'Pengaturan_JP_Minimal');
+
+        XLSX.writeFile(wb, 'Pembagian_Jam_Mengajar_SD.xlsx');
+        showToast('File Excel multi-sheet berhasil diekspor!', 'success');
+      } catch (err) {
+        showToast('Gagal mengekspor Excel.', 'error');
+      }
     }
 
     // =========================================================================
-    // 7. RENDERING 4 TAB
+    // 5. RENDERING 4 TAB
     // =========================================================================
-    function renderTabRombel() {
-      const container = document.getElementById('rombel-container');
-      const filterVal = document.getElementById('filter-rombel').value;
-      const list = filterVal === 'ALL' ? ROMBELS : [filterVal];
+    function updateDatalist() {
+      const dl = document.getElementById('guru-datalist');
+      if (!dl) return;
+      const names = new Set();
+      ROMBELS.forEach((r) => {
+        const d = state.schedule[r];
+        if (d.waliKelas) names.add(d.waliKelas);
+        d.items.forEach((i) => { if (i.guru) names.add(i.guru); });
+      });
+      dl.innerHTML = Array.from(names).sort().map((n) => `<option value="${escapeHtml(n)}"></option>`).join('');
+    }
 
-      container.innerHTML = list.map((rombel) => {
+    function renderTabRombel() {
+      const grid = document.getElementById('rombel-grid');
+      const filterTingkat = document.getElementById('filter-tingkat').value;
+      const query = document.getElementById('search-rombel').value.trim().toLowerCase();
+
+      const filtered = ROMBELS.filter((rombel) => {
+        const d = state.schedule[rombel];
+        if (filterTingkat === 'RENDAH' && d.tingkat > 2) return false;
+        if (filterTingkat === 'TINGGI' && d.tingkat < 3) return false;
+        if (/^[1-6]$/.test(filterTingkat) && d.tingkat !== Number(filterTingkat)) return false;
+        if (!query) return true;
+        if (rombel.toLowerCase().includes(query)) return true;
+        if ((d.waliKelas || '').toLowerCase().includes(query)) return true;
+        return d.items.some((i) => (i.guru || '').toLowerCase().includes(query) || i.mapel.toLowerCase().includes(query));
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 text-sm">Tidak ada rombel yang cocok dengan filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((rombel) => {
         const d = state.schedule[rombel];
         const totalJp = d.items.reduce((sum, i) => sum + (Number(i.jp) || 0), 0);
 
-        const rows = d.items.map((it, idx) => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="px-3 py-2 text-slate-500 font-medium text-center">${idx + 1}</td>
-            <td class="px-3 py-2 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(it.mapel)}</td>
-            <td class="px-2 py-2">
-              <input
-                type="text"
-                list="guru-datalist"
-                value="${escapeHtml(it.guru)}"
-                placeholder="Nama guru..."
-                data-action="edit-guru"
-                data-rombel="${rombel}"
-                data-idx="${idx}"
-                class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-              />
-            </td>
-            <td class="px-2 py-2 w-24">
-              <input
-                type="number"
-                min="0"
-                max="20"
-                value="${Number(it.jp) || 0}"
-                data-action="edit-jp"
-                data-rombel="${rombel}"
-                data-idx="${idx}"
-                class="w-full px-2 py-1.5 text-xs sm:text-sm text-center font-bold text-brand-800 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-gold-500"
-              />
-            </td>
-            <td class="px-3 py-2 text-center whitespace-nowrap">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${it.isSpecialist ? 'bg-gold-50 text-gold-700 border-gold-200' : 'bg-brand-50 text-brand-700 border-brand-200'}">
-                ${it.isSpecialist ? 'Mapel Khusus' : 'Guru Kelas'}
-              </span>
-            </td>
-          </tr>
-        `).join('');
+        const rows = d.items.map((it, idx) => {
+          const isSpecial = it.guru && d.waliKelas ? it.guru.trim() !== d.waliKelas.trim() : Boolean(it.isSpecialist);
+          return `
+            <tr class="border-t border-slate-100">
+              <td class="pl-3.5 pr-1.5 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap">
+                <span>${escapeHtml(it.mapel)}</span>
+                ${isSpecial ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#f59e0b] ml-1 align-middle" title="Guru Mapel Khusus"></span>` : ''}
+              </td>
+              <td class="px-1.5 py-1.5">
+                <input
+                  type="text"
+                  list="guru-datalist"
+                  value="${escapeHtml(it.guru)}"
+                  placeholder="Nama guru..."
+                  data-action="edit-guru"
+                  data-rombel="${rombel}"
+                  data-idx="${idx}"
+                  class="w-full px-2.5 py-1 text-[11px] rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+                />
+              </td>
+              <td class="pl-1.5 pr-3.5 py-1.5 w-16">
+                <input
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="${Number(it.jp) || 0}"
+                  data-action="edit-jp"
+                  data-rombel="${rombel}"
+                  data-idx="${idx}"
+                  class="w-full px-1.5 py-1 text-xs font-bold text-center text-[#065f46] rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+              </td>
+            </tr>
+          `;
+        }).join('');
 
         return `
-          <article class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-white">
-            <div class="bg-gradient-to-r from-brand-800 to-brand-700 px-4 py-3 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-3">
-                <h3 class="text-base font-extrabold">Kelas ${rombel}</h3>
-                <div class="flex items-center gap-1.5 bg-white/15 px-2.5 py-1 rounded-xl border border-white/20">
-                  <span class="text-xs text-brand-100 font-medium">Wali Kelas:</span>
-                  <input
-                    type="text"
-                    list="guru-datalist"
-                    value="${escapeHtml(d.waliKelas)}"
-                    placeholder="Isi wali kelas..."
-                    data-action="edit-wali"
-                    data-rombel="${rombel}"
-                    class="bg-transparent text-xs sm:text-sm font-bold text-white placeholder-brand-200/70 focus:outline-none w-44 sm:w-52"
-                  />
-                </div>
+          <article class="rounded-2xl border border-slate-200 shadow-sm overflow-hidden bg-white flex flex-col">
+            <!-- Header Hijau Emerald Tua -->
+            <div class="bg-[#065f46] px-4 py-3 flex items-center justify-between text-white">
+              <div>
+                <h3 class="text-base font-extrabold leading-tight">Kelas ${rombel}</h3>
+                <p class="text-[11px] text-emerald-100/80 mt-0.5">Tingkat ${d.tingkat} • ${d.items.length} Mapel</p>
               </div>
-              <span id="total-jp-${rombel}" class="px-3 py-1 rounded-full bg-gold-500 text-white text-xs font-extrabold shadow-sm w-fit">
+              <span id="badge-jp-${rombel}" class="px-3 py-1 rounded-full bg-[#fbbf24] text-[#064e3b] text-xs font-extrabold shadow-sm">
                 ${totalJp} JP
               </span>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                  <tr>
-                    <th class="text-center px-3 py-2 font-bold w-12">No</th>
-                    <th class="text-left px-3 py-2 font-bold w-32">Mapel</th>
-                    <th class="text-left px-2 py-2 font-bold">Nama Guru</th>
-                    <th class="text-center px-2 py-2 font-bold w-24">Jam / JP</th>
-                    <th class="text-center px-3 py-2 font-bold w-32">Keterangan</th>
+            <!-- Area Wali Kelas / Guru Kelas -->
+            <div class="bg-[#ecfdf5] px-4 py-3 border-b border-emerald-100">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#047857] mb-1">
+                Wali Kelas / Guru Kelas
+              </label>
+              <input
+                type="text"
+                list="guru-datalist"
+                value="${escapeHtml(d.waliKelas)}"
+                placeholder="Isi nama wali kelas..."
+                data-action="edit-wali"
+                data-rombel="${rombel}"
+                class="w-full px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white rounded-lg border border-emerald-200/80 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+            </div>
+
+            <!-- Tabel Mapel | Guru Pengampu | JP -->
+            <div class="flex-1 overflow-x-auto">
+              <table class="w-full border-collapse">
+                <thead>
+                  <tr class="text-[11px] font-semibold text-slate-400">
+                    <th class="pl-3.5 pr-1.5 py-2 text-left">Mapel</th>
+                    <th class="px-1.5 py-2 text-left">Guru Pengampu</th>
+                    <th class="pl-1.5 pr-3.5 py-2 text-center w-16">JP</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">${rows}</tbody>
+                <tbody>${rows}</tbody>
               </table>
             </div>
           </article>
@@ -1027,61 +916,61 @@
     }
 
     function renderTabGuru() {
-      const tbody = document.getElementById('guru-tbody');
-      const summaryEl = document.getElementById('beban-summary');
-      const filterBeban = document.getElementById('filter-beban').value;
-      const query = document.getElementById('search-guru').value.trim().toLowerCase();
+      const recap = buildTeacherRecap();
+      let totalJpAll = 0;
+      ROMBELS.forEach((r) => state.schedule[r].items.forEach((i) => { totalJpAll += Number(i.jp) || 0; }));
+      const avg = recap.length ? (totalJpAll / recap.length).toFixed(1) : '0';
 
-      const all = buildTeacherRecap();
-      const cKurang = all.filter((g) => g.totalJp < 24).length;
-      const cIdeal = all.filter((g) => g.totalJp >= 24 && g.totalJp <= 40).length;
-      const cBerlebih = all.filter((g) => g.totalJp > 40).length;
+      document.getElementById('stat-guru').textContent = recap.length;
+      document.getElementById('stat-rombel').textContent = ROMBELS.length;
+      document.getElementById('stat-jp').textContent = totalJpAll;
+      document.getElementById('stat-avg-jp').textContent = `${avg} JP`;
 
-      summaryEl.innerHTML = `
+      const cKurang = recap.filter((g) => g.totalJp < 24).length;
+      const cIdeal = recap.filter((g) => g.totalJp >= 24 && g.totalJp <= 40).length;
+      const cBerlebih = recap.filter((g) => g.totalJp > 40).length;
+
+      document.getElementById('beban-badges').innerHTML = `
         <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">Kurang: ${cKurang}</span>
-        <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200">Ideal: ${cIdeal}</span>
-        <span class="px-2.5 py-1 rounded-full bg-gold-50 text-gold-700 border border-gold-200">Berlebih: ${cBerlebih}</span>
+        <span class="px-2.5 py-1 rounded-full bg-[#ecfdf5] text-[#065f46] border border-emerald-200">Ideal: ${cIdeal}</span>
+        <span class="px-2.5 py-1 rounded-full bg-[#fffbeb] text-[#d97706] border border-amber-200">Berlebih: ${cBerlebih}</span>
       `;
 
-      const filtered = all.filter((g) => {
-        if (filterBeban === 'kurang' && g.totalJp >= 24) return false;
-        if (filterBeban === 'ideal' && (g.totalJp < 24 || g.totalJp > 40)) return false;
-        if (filterBeban === 'berlebih' && g.totalJp <= 40) return false;
-        if (!query) return true;
-        if (g.nama.toLowerCase().includes(query)) return true;
-        return g.details.some((d) => d.rombel.toLowerCase().includes(query) || d.mapel.toLowerCase().includes(query));
+      const fBeban = document.getElementById('filter-beban').value;
+      const q = document.getElementById('search-guru').value.trim().toLowerCase();
+
+      const filtered = recap.filter((g) => {
+        if (fBeban === 'kurang' && g.totalJp >= 24) return false;
+        if (fBeban === 'ideal' && (g.totalJp < 24 || g.totalJp > 40)) return false;
+        if (fBeban === 'berlebih' && g.totalJp <= 40) return false;
+        if (!q) return true;
+        return g.nama.toLowerCase().includes(q) || g.details.some((d) => d.rombel.toLowerCase().includes(q) || d.mapel.toLowerCase().includes(q));
       });
 
+      const tbody = document.getElementById('guru-tbody');
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-12 text-center text-slate-500">Belum ada data guru. Silakan klik <strong>Upload Excel</strong> atau <strong>Muat Demo</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-slate-500">Tidak ada data guru.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((g, idx) => {
         const exp = state.expandedTeachers.has(g.nama);
-        let badge = '';
-        let jpCls = '';
-        if (g.totalJp < 24) {
-          badge = `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">Kurang (&lt; 24)</span>`;
-          jpCls = 'bg-rose-600 text-white';
-        } else if (g.totalJp <= 40) {
-          badge = `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 border border-brand-200">Ideal (24–40)</span>`;
-          jpCls = 'bg-brand-700 text-white';
-        } else {
-          badge = `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-gold-100 text-gold-700 border border-gold-200">Berlebih (&gt; 40)</span>`;
-          jpCls = 'bg-gold-500 text-white';
-        }
+        const peran = g.waliSet.size > 0 ? 'Wali Kelas' : 'Guru Mapel';
+        let statusBadge = '';
+        if (g.totalJp < 24) statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Kurang (&lt;24)</span>`;
+        else if (g.totalJp <= 40) statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#d1fae5] text-[#065f46]">Ideal (24–40)</span>`;
+        else statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#b45309]">Berlebih (&gt;40)</span>`;
 
         const detailRow = exp ? `
           <tr class="bg-slate-50">
-            <td colspan="6" class="px-6 py-4 border-t border-slate-100">
-              <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">Rincian Mengajar — ${escapeHtml(g.nama)}</p>
+            <td colspan="7" class="px-6 py-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Rincian Kelas &amp; Mapel — ${escapeHtml(g.nama)}</p>
               <div class="flex flex-wrap gap-2">
                 ${g.details.map((d) => `
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border ${d.isSpecialist ? 'bg-gold-50 border-gold-200 text-gold-700' : 'bg-white border-slate-200 text-slate-700'} shadow-sm">
-                    <strong class="text-brand-800">${d.rombel}</strong>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs border ${d.isSpecialist ? 'bg-[#fffbeb] border-amber-200 text-amber-800' : 'bg-white border-slate-200 text-slate-700'}">
+                    <strong class="text-[#065f46]">${d.rombel}</strong>
                     <span>${escapeHtml(d.mapel)}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-slate-100 font-bold text-slate-800">${d.jp} JP</span>
+                    <span class="font-bold text-slate-900">${d.jp} JP</span>
                   </span>
                 `).join('')}
               </div>
@@ -1090,93 +979,83 @@
         ` : '';
 
         return `
-          <tr data-action="toggle-guru" data-nama="${escapeHtml(g.nama)}" class="hover:bg-brand-50/40 cursor-pointer transition">
-            <td class="px-4 py-3 text-slate-500 font-medium">${idx + 1}</td>
-            <td class="px-4 py-3 font-bold text-slate-900">
-              ${escapeHtml(g.nama)}
-              ${g.waliKelas.length ? `<span class="ml-2 inline-block px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-700 text-[10px] font-bold">Wali ${g.waliKelas.join(', ')}</span>` : ''}
-            </td>
-            <td class="px-4 py-3 text-center">${badge}</td>
-            <td class="px-4 py-3 text-center text-slate-600 font-medium">${g.rombelSet.size} Kelas / ${g.details.length} Mapel</td>
+          <tr data-action="toggle-guru" data-nama="${escapeHtml(g.nama)}" class="hover:bg-emerald-50/40 cursor-pointer transition">
+            <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
+            <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(g.nama)}</td>
             <td class="px-4 py-3 text-center">
-              <span class="inline-block px-3 py-1 rounded-full text-sm font-extrabold ${jpCls}">${g.totalJp} JP</span>
-            </td>
-            <td class="px-4 py-3 text-center text-brand-700">
-              <span class="inline-flex items-center gap-1 text-xs font-bold">
-                <span>${exp ? 'Tutup' : 'Lihat'}</span>
-                <i data-lucide="${exp ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${peran === 'Wali Kelas' ? 'bg-[#ecfdf5] text-[#047857]' : 'bg-[#fffbeb] text-[#d97706]'}">
+                ${peran}${g.waliSet.size ? ` (${Array.from(g.waliSet).join(', ')})` : ''}
               </span>
             </td>
+            <td class="px-4 py-3 text-center font-medium text-slate-600">${g.rombelSet.size} Kelas</td>
+            <td class="px-4 py-3 text-center font-extrabold text-[#065f46]">${g.totalJp} JP</td>
+            <td class="px-4 py-3 text-center">${statusBadge}</td>
+            <td class="px-4 py-3 text-center text-[#047857] text-xs font-bold">${exp ? 'Tutup ▲' : 'Lihat ▼'}</td>
           </tr>
           ${detailRow}
         `;
       }).join('');
-      refreshIcons();
+    }
+
+    function renderTabMatriks() {
+      const tbody = document.getElementById('matriks-tbody');
+      tbody.innerHTML = ROMBELS.map((rombel) => {
+        const d = state.schedule[rombel];
+        let total = 0;
+        const cells = ALL_MAPELS.map((mapel) => {
+          const it = d.items.find((x) => x.mapel === mapel);
+          if (!it) {
+            return `<td class="px-2 py-2 text-center text-slate-300 border-r border-slate-100 bg-slate-50/50">—</td>`;
+          }
+          total += Number(it.jp) || 0;
+          const isSpec = it.guru && d.waliKelas ? it.guru.trim() !== d.waliKelas.trim() : Boolean(it.isSpecialist);
+          const shortName = (it.guru || '-').split(',')[0].split(' ').slice(0, 2).join(' ');
+          return `
+            <td class="px-2 py-2 border-r border-slate-100 align-top ${isSpec ? 'bg-[#fffbeb]/60' : ''}">
+              <div class="font-semibold text-[11px] truncate max-w-[115px] ${isSpec ? 'text-amber-900' : 'text-[#065f46]'}" title="${escapeHtml(it.guru)}">
+                ${escapeHtml(shortName)}
+              </div>
+              <div class="text-[10px] font-bold text-slate-500 mt-0.5">${it.jp} JP</div>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-extrabold text-[#065f46] sticky left-0 bg-white border-r border-slate-200">${rombel}</td>
+            ${cells}
+            <td class="px-3 py-2 text-center font-extrabold text-[#065f46] bg-[#ecfdf5]">${total} JP</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderTabPengaturan() {
-      const renderTable = (tbodyId, sumId, list, group) => {
-        const tbody = document.getElementById(tbodyId);
-        const sum = list.reduce((acc, item) => acc + (Number(item.jp) || 0), 0);
-        document.getElementById(sumId).textContent = `${sum} JP`;
-
-        tbody.innerHTML = list.map((item, idx) => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="px-4 py-2.5 text-slate-500 font-medium">${idx + 1}</td>
-            <td class="px-4 py-2.5 font-semibold text-slate-800">${escapeHtml(item.mapel)}</td>
-            <td class="px-4 py-2.5 text-center">
-              <input
-                type="number"
-                min="0"
-                max="20"
-                value="${Number(item.jp) || 0}"
-                data-action="edit-minjp"
-                data-group="${group}"
-                data-idx="${idx}"
-                class="w-20 px-2.5 py-1.5 text-center font-bold text-brand-800 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500"
-              />
-            </td>
-          </tr>
+      const renderGrid = (elId, list, group) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = list.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 shadow-sm">
+            <span class="text-xs font-semibold text-slate-700">${escapeHtml(item.mapel)}</span>
+            <input
+              type="number"
+              min="0"
+              max="20"
+              value="${Number(item.jp) || 0}"
+              data-action="edit-minjp"
+              data-group="${group}"
+              data-idx="${idx}"
+              class="w-14 px-2 py-1 text-xs font-bold text-center text-[#065f46] rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            />
+          </div>
         `).join('');
       };
-
-      renderTable('minjp-12-tbody', 'sum-minjp-12', state.minJp12, '12');
-      renderTable('minjp-36-tbody', 'sum-minjp-36', state.minJp36, '36');
-    }
-
-    function renderTabRaw() {
-      document.getElementById('raw-count').textContent = state.rawRows.length;
-      const tbody = document.getElementById('raw-tbody');
-      if (!state.rawRows.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-10 text-center text-slate-500">Belum ada data Excel yang diunggah.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = state.rawRows.map((row, idx) => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="px-4 py-2.5 text-slate-500 font-medium">${idx + 1}</td>
-          <td class="px-4 py-2.5 font-semibold text-slate-800">${escapeHtml(row.namaGuru)}</td>
-          <td class="px-4 py-2.5 text-center font-bold text-brand-800">${escapeHtml(row.kelasNorm || row.kelasRaw)}</td>
-          <td class="px-4 py-2.5 text-slate-700">${escapeHtml(row.mapelNorm || row.mapelRaw)}</td>
-          <td class="px-4 py-2.5 text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${row.valid ? 'bg-brand-50 text-brand-700 border-brand-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
-              ${row.valid ? 'Valid' : 'Dilewati'}
-            </span>
-          </td>
-          <td class="px-4 py-2.5 text-center">
-            <button type="button" data-action="delete-raw" data-idx="${idx}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition" title="Hapus baris">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </td>
-        </tr>
-      `).join('');
-      refreshIcons();
+      renderGrid('grid-minjp-12', state.minJp12, '12');
+      renderGrid('grid-minjp-36', state.minJp36, '36');
     }
 
     function renderActiveTab() {
-      ['rombel', 'guru', 'pengaturan', 'raw'].forEach((t) => {
-        const el = document.getElementById(`tab-${t}`);
-        if (el) el.classList.toggle('hidden', t !== state.activeTab);
+      ['rombel', 'guru', 'matriks', 'pengaturan'].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== state.activeTab);
       });
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
@@ -1184,61 +1063,60 @@
 
       if (state.activeTab === 'rombel') renderTabRombel();
       if (state.activeTab === 'guru') renderTabGuru();
+      if (state.activeTab === 'matriks') renderTabMatriks();
       if (state.activeTab === 'pengaturan') renderTabPengaturan();
-      if (state.activeTab === 'raw') renderTabRaw();
     }
 
     function renderAll() {
-      updateStats();
+      updateDatalist();
       renderActiveTab();
       refreshIcons();
     }
 
     // =========================================================================
-    // 8. EVENT LISTENERS
+    // 6. EVENT LISTENERS
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      const filterRombel = document.getElementById('filter-rombel');
-      ROMBELS.forEach((r) => {
-        const opt = document.createElement('option');
-        opt.value = r;
-        opt.textContent = `Kelas ${r}`;
-        filterRombel.appendChild(opt);
-      });
-
-      loadState();
+      if (!loadState()) {
+        state.schedule = buildDemoSchedule();
+        saveState();
+      }
       renderAll();
 
-      // Tombol Header
+      // Header Actions
+      document.getElementById('btn-template').addEventListener('click', downloadTemplate);
       document.getElementById('excel-upload').addEventListener('change', handleExcelUpload);
-      document.getElementById('btn-template').addEventListener('click', downloadTemplateExcel);
-      document.getElementById('btn-demo').addEventListener('click', loadDemoData);
-      document.getElementById('btn-export').addEventListener('click', exportToExcel);
+      document.getElementById('btn-export').addEventListener('click', exportExcel);
+      document.getElementById('btn-demo').addEventListener('click', () => {
+        state.schedule = buildDemoSchedule();
+        saveState();
+        renderAll();
+        showToast('Data demo 18 rombel berhasil dimuat!', 'success');
+      });
 
       // Modal Reset
-      const modalReset = document.getElementById('modal-reset');
+      const modal = document.getElementById('modal-reset');
       document.getElementById('btn-reset').addEventListener('click', () => {
-        modalReset.classList.remove('hidden');
-        modalReset.classList.add('flex');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
       });
       document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-        modalReset.classList.add('hidden');
-        modalReset.classList.remove('flex');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       });
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        state.minJp12 = cloneDefaults(DEFAULT_MIN_JP_1_2);
-        state.minJp36 = cloneDefaults(DEFAULT_MIN_JP_3_6);
-        state.rawRows = [];
+        state.minJp12 = cloneList(DEFAULT_MIN_JP_1_2);
+        state.minJp36 = cloneList(DEFAULT_MIN_JP_3_6);
         state.expandedTeachers.clear();
         state.schedule = createEmptySchedule(state.minJp12, state.minJp36);
         saveState();
         renderAll();
-        modalReset.classList.add('hidden');
-        modalReset.classList.remove('flex');
-        showToast('Seluruh data berhasil direset ke standar awal.', 'info');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Seluruh data berhasil direset.', 'info');
       });
 
-      // Navigasi Tab
+      // Tabs
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.activeTab = btn.dataset.tab;
@@ -1246,38 +1124,40 @@
         });
       });
 
-      // Filter & Search
-      filterRombel.addEventListener('change', renderTabRombel);
-      document.getElementById('filter-beban').addEventListener('change', renderTabGuru);
-      document.getElementById('search-guru').addEventListener('input', renderTabGuru);
-
-      // Tab 1 Edit Langsung
-      document.getElementById('rombel-container').addEventListener('input', (e) => {
+      // Tab 1 Filters & Inline Edit
+      document.getElementById('filter-tingkat').addEventListener('change', renderTabRombel);
+      document.getElementById('search-rombel').addEventListener('input', renderTabRombel);
+      document.getElementById('rombel-grid').addEventListener('input', (e) => {
         const t = e.target;
         const action = t.dataset.action;
         if (!action) return;
         const rombel = t.dataset.rombel;
-        if (!state.schedule[rombel]) return;
+        const d = state.schedule[rombel];
+        if (!d) return;
 
         if (action === 'edit-wali') {
-          state.schedule[rombel].waliKelas = t.value;
+          d.waliKelas = t.value;
         } else {
-          const idx = Number(t.dataset.idx);
-          const item = state.schedule[rombel].items[idx];
+          const item = d.items[Number(t.dataset.idx)];
           if (!item) return;
-          if (action === 'edit-guru') item.guru = t.value;
+          if (action === 'edit-guru') {
+            item.guru = t.value;
+            item.isSpecialist = Boolean(d.waliKelas && t.value.trim() !== d.waliKelas.trim());
+          }
           if (action === 'edit-jp') {
             item.jp = Math.max(0, Number(t.value) || 0);
-            const sum = state.schedule[rombel].items.reduce((acc, i) => acc + (Number(i.jp) || 0), 0);
-            const badge = document.getElementById(`total-jp-${rombel}`);
+            const sum = d.items.reduce((acc, i) => acc + (Number(i.jp) || 0), 0);
+            const badge = document.getElementById(`badge-jp-${rombel}`);
             if (badge) badge.textContent = `${sum} JP`;
           }
         }
         saveState();
-        updateStats();
+        updateDatalist();
       });
 
-      // Tab 2 Expand/Collapse
+      // Tab 2 Filter & Expand
+      document.getElementById('filter-beban').addEventListener('change', renderTabGuru);
+      document.getElementById('search-guru').addEventListener('input', renderTabGuru);
       document.getElementById('guru-tbody').addEventListener('click', (e) => {
         const row = e.target.closest('tr[data-action="toggle-guru"]');
         if (!row) return;
@@ -1287,18 +1167,14 @@
         renderTabGuru();
       });
 
-      // Tab 3 Edit Jam Minimal
+      // Tab 4 Pengaturan Jam Minimal
       document.getElementById('tab-pengaturan').addEventListener('input', (e) => {
         const t = e.target;
         if (t.dataset.action !== 'edit-minjp') return;
-        const group = t.dataset.group;
+        const list = t.dataset.group === '12' ? state.minJp12 : state.minJp36;
         const idx = Number(t.dataset.idx);
-        const val = Math.max(0, Number(t.value) || 0);
-        const targetList = group === '12' ? state.minJp12 : state.minJp36;
-        if (targetList[idx]) {
-          targetList[idx].jp = val;
-          const sum = targetList.reduce((acc, i) => acc + (Number(i.jp) || 0), 0);
-          document.getElementById(group === '12' ? 'sum-minjp-12' : 'sum-minjp-36').textContent = `${sum} JP`;
+        if (list[idx]) {
+          list[idx].jp = Math.max(0, Number(t.value) || 0);
           saveState();
         }
       });
@@ -1307,42 +1183,21 @@
         ROMBELS.forEach((rombel) => {
           const d = state.schedule[rombel];
           const ref = d.tingkat <= 2 ? state.minJp12 : state.minJp36;
-          d.items.forEach((item) => {
-            const found = ref.find((r) => r.mapel === item.mapel);
-            if (found) item.jp = Number(found.jp) || 0;
+          d.items.forEach((it) => {
+            const f = ref.find((r) => r.mapel === it.mapel);
+            if (f) it.jp = Number(f.jp) || 0;
           });
         });
         saveState();
-        updateStats();
-        showToast('Pengaturan jam minimal berhasil diterapkan ke semua 18 rombel!', 'success');
+        showToast('Standar jam minimal diterapkan ke semua 18 rombel!', 'success');
       });
 
       document.getElementById('btn-reset-minjp').addEventListener('click', () => {
-        state.minJp12 = cloneDefaults(DEFAULT_MIN_JP_1_2);
-        state.minJp36 = cloneDefaults(DEFAULT_MIN_JP_3_6);
+        state.minJp12 = cloneList(DEFAULT_MIN_JP_1_2);
+        state.minJp36 = cloneList(DEFAULT_MIN_JP_3_6);
         saveState();
         renderTabPengaturan();
         showToast('Standar jam minimal dikembalikan ke default.', 'info');
-      });
-
-      // Tab 4 Raw Data
-      document.getElementById('raw-tbody').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action="delete-raw"]');
-        if (!btn) return;
-        const idx = Number(btn.dataset.idx);
-        state.rawRows.splice(idx, 1);
-        saveState();
-        renderTabRaw();
-        showToast('Baris data mentah dihapus.', 'info');
-      });
-
-      document.getElementById('btn-reapply-raw').addEventListener('click', () => {
-        if (!state.rawRows.length) {
-          showToast('Tidak ada data mentah untuk diproses ulang.', 'warning');
-          return;
-        }
-        const { validCount } = applyRawRowsToSchedule();
-        showToast(`Berhasil memproses ulang ${validCount} data valid ke 18 rombel!`, 'success');
       });
     });
   </script>
